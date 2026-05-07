@@ -1,0 +1,64 @@
+{
+  "name": "netsuite-restlet-typescript",
+  "version": "0.1.0",
+  "description": "Typed TypeScript client for calling NetSuite RESTlets with OAuth 2.0 / JWT bearer authentication.",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "module": "dist/index.mjs",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup src/index.ts --format cjs,esm --dts --clean",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint . --ext .ts",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "pnpm typecheck && pnpm test && pnpm build"
+  },
+  "keywords": [
+    "netsuite",
+    "restlet",
+    "suitescript",
+    "erp",
+    "oauth2",
+    "jwt",
+    "typescript",
+    "integration"
+  ],
+  "author": "Ahmad Bagheri <contact@ahmadcodes.com> (https://ahmadcodes.com)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Ahmad-b1995/netsuite-restlet-typescript.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Ahmad-b1995/netsuite-restlet-typescript/issues"
+  },
+  "homepage": "https://github.com/Ahmad-b1995/netsuite-restlet-typescript#readme",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "node-jose": "^2.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.30",
+    "@types/node-jose": "^1.1.13",
+    "@typescript-eslint/eslint-plugin": "^7.4.0",
+    "@typescript-eslint/parser": "^7.4.0",
+    "eslint": "^8.57.0",
+    "tsup": "^8.0.2",
+    "typescript": "^5.4.3",
+    "vitest": "^1.4.0"
+  }
+}
